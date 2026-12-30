@@ -1,0 +1,20 @@
+id: 2ca8c179-4100-5a06-91aa-34b3b966f82e
+status: experimental
+level: medium
+enabled: true
+logsource:
+  product: home-ssh-auth
+  category: authentication
+  service: sshd
+detection:
+  selection:
+    wazuh.integration.name: system-auth
+    event.action: authentication-failure
+    process.name: sshd
+  condition: selection
+metadata:
+  title: SSH authentication failure
+  author: Home lab
+  description: Identifies failed SSH authentication for analyst review.
+falsepositives:
+  - Mistyped credentials or expired automation credentials

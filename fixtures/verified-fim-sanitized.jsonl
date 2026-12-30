@@ -1,0 +1,1 @@
+{"id": "FIM-001", "timestamp": "2026-12-30T00:03:00Z", "agent": {"name": "redacted-lab-endpoint"}, "rule": {"level": 4, "description": "File created - /var/lib/wazuh-lab/fim/verification-<redacted>.txt"}}

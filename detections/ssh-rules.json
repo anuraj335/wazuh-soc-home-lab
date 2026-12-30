@@ -1,0 +1,57 @@
+[
+  {
+    "status": "experimental",
+    "level": "medium",
+    "enabled": true,
+    "logsource": {
+      "product": "home-ssh-auth",
+      "category": "authentication",
+      "service": "sshd"
+    },
+    "detection": {
+      "selection": {
+        "event.action": "authentication-failure",
+        "process.name": "sshd",
+        "wazuh.integration.name": "system-auth"
+      },
+      "condition": "selection"
+    },
+    "metadata": {
+      "title": "SSH authentication failure",
+      "author": "Home lab",
+      "description": "Identifies failed SSH authentication for analyst review."
+    },
+    "falsepositives": [
+      "Mistyped credentials or expired automation credentials"
+    ],
+    "sigma_id": "2ca8c179-4100-5a06-91aa-34b3b966f82e"
+  },
+  {
+    "status": "experimental",
+    "level": "high",
+    "enabled": true,
+    "logsource": {
+      "product": "home-ssh-auth",
+      "category": "authentication",
+      "service": "sshd"
+    },
+    "detection": {
+      "selection": {
+        "event.action": "logged-in",
+        "process.name": "sshd",
+        "user.name": "root",
+        "wazuh.integration.name": "system-auth"
+      },
+      "condition": "selection"
+    },
+    "metadata": {
+      "title": "SSH login as root",
+      "author": "Home lab",
+      "description": "Identifies a successful root SSH login for review."
+    },
+    "falsepositives": [
+      "Authorized emergency administration"
+    ],
+    "sigma_id": "c73235d6-9dd7-5f19-96e3-0c1cfa34abf7"
+  }
+]

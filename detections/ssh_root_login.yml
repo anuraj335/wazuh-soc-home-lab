@@ -1,0 +1,21 @@
+id: c73235d6-9dd7-5f19-96e3-0c1cfa34abf7
+status: experimental
+level: high
+enabled: true
+logsource:
+  product: home-ssh-auth
+  category: authentication
+  service: sshd
+detection:
+  selection:
+    wazuh.integration.name: system-auth
+    event.action: logged-in
+    process.name: sshd
+    user.name: root
+  condition: selection
+metadata:
+  title: SSH login as root
+  author: Home lab
+  description: Identifies a successful root SSH login for review.
+falsepositives:
+  - Authorized emergency administration
